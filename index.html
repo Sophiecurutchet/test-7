@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sophie Curutchet - Chiropratique & Hypnose</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+    background: #f8f5f7;
+    margin: 0;
+    padding: 0;
+    color: #444;
+  }
+  header {
+    background: linear-gradient(135deg, #f7d6e0, #d7e8dd);
+    padding: 20px;
+    text-align: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #444;
+  }
+  .container {
+    width: 90%;
+    margin: auto;
+    padding-top: 20px;
+  }
+  .card {
+    background: white;
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+  }
+  .card:hover {
+    transform: scale(1.01);
+  }
+  .category-title {
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .category-title img {
+    width: 26px;
+    margin-right: 10px;
+  }
+  .question {
+    margin-bottom: 15px;
+  }
+  select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+  }
+  #results {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .result-block {
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: white;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sophie Curutchet - Chiropratique & Hypnose</h1>
+</header>
+<div class="container">
+
+  <div class="card">
+    <div class="category-title"><img src="https://img.icons8.com/?size=100&id=85468&format=png"/>Mental</div>
+    <div class="question">Difficulté à se concentrer
+      <select data-cat="mental">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+    <div class="question">Ruminations
+      <select data-cat="mental">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="category-title"><img src="https://img.icons8.com/?size=100&id=59833&format=png"/>Système nerveux</div>
+    <div class="question">Sursauts fréquents
+      <select data-cat="nerveux">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+    <div class="question">Peur d'être seul(e)
+      <select data-cat="nerveux">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+    <div class="question">Difficulté à se sentir en sécurité
+      <select data-cat="nerveux">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="category-title"><img src="https://img.icons8.com/?size=100&id=11381&format=png"/>Système digestif</div>
+    <div class="question">Ballonnements
+      <select data-cat="digestif">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+    <div class="question">Difficulté à digérer le gras
+      <select data-cat="digestif">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="category-title"><img src="https://img.icons8.com/?size=100&id=98957&format=png"/>Sommeil</div>
+    <div class="question">Sommeil agité ou réveils nocturnes
+      <select data-cat="sommeil">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="category-title"><img src="https://img.icons8.com/?size=100&id=97204&format=png"/>Hormonal</div>
+    <div class="question">Variations d'humeur cycliques
+      <select data-cat="hormonal">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+    <div class="question">Fatigue avant règles / ovulation
+      <select data-cat="hormonal">
+        <option>rare/jamais</option><option>1-3/mois</option><option>1+/semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <button onclick="computeResults()" style="width:100%;padding:15px;border-radius:15px;background:#d7e8dd;font-size:1.1rem;border:none;">Voir mes résultats</button>
+
+  <div id="results"></div>
+</div>
+
+<script>
+function computeResults() {
+  const selects = document.querySelectorAll('select');
+  const data = {};
+
+  selects.forEach(sel => {
+    const cat = sel.dataset.cat;
+    if (!data[cat]) data[cat] = [];
+    data[cat].push({ value: sel.value });
+  });
+
+  const analyzed = analyzeResults(data);
+  renderResults(analyzed);
+}
+
+function analyzeResults(data) {
+  const result = {};
+
+  for (const cat in data) {
+    let total = 0;
+    let max = data[cat].length * 2;
+
+    data[cat].forEach(q => {
+      if (q.value === "1-3/mois") total += 1;
+      if (q.value === "1+/semaine") total += 2;
+    });
+
+    const ratio = total / max;
+    let status = "excellent";
+    let color = "#8BC34A";
+
+    if (ratio >= 0.33 && ratio < 0.66) {
+      status = "moyen";
+      color = "#FFB74D";
+    }
+    if (ratio >= 0.66) {
+      status = "attention";
+      color = "#E57373";
+    }
+
+    result[cat] = { status, color, ratio };
+  }
+
+  return result;
+}
+
+function renderResults(results) {
+  const container = document.getElementById('results');
+  container.innerHTML = "";
+
+  for (const cat in results) {
+    const block = document.createElement('div');
+    block.className = "result-block";
+    block.style.background = results[cat].color;
+    block.textContent = `${cat.toUpperCase()} : ${results[cat].status}`;
+    container.appendChild(block);
+  }
+}
+</script>
+
+</body>
+</html>
